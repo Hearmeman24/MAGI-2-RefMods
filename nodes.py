@@ -199,7 +199,8 @@ class HmAIMagi2RefModApply:
                 raise ValueError(f"The prompt names {', '.join(unknown)}, but no loaded RefMod has that name. "
                                  f"Loaded: {', '.join('<' + m.name + '>' for m, _ in refmods)}.")
             if missing and prompt:
-                text += "\nNot named in the prompt: " + ", ".join(missing)
+                text += "".join(f"\nWarning: the prompt does not use {name}. Write <{name}> in the prompt, "
+                                f"or MAGI-2 will not know which pictures are {name}." for name in missing)
             for mod, own in refmods:
                 groups += [refs.ReferenceGroup(kind="image", image=a) for a in mod.images]
                 images += [rf.weaken(z, own * strength) for z in mod.latents]

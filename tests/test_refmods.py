@@ -136,7 +136,7 @@ def test_names_in_the_prompt_become_figures(ours):
     result = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModApply"]().apply(
         mods, 1.0, plain, "In figure_1, the woman from <Zara> meets <iris v2>. <zara> smiles.")["result"]
     assert result[2] == "In figure_1, the woman from figure_2 and figure_3 meets figure_4. figure_2 and figure_3 smiles."
-    assert result[1].endswith("Not named in the prompt: a_b")
+    assert result[1].endswith("Warning: the prompt does not use a_b. Write <a_b> in the prompt, or MAGI-2 will not know which pictures are a_b.")
     _, names = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModLoad"]().load(refmod_1="people/zara", refmod_2="people/iris v2")
     assert names == "<zara>: 2 pictures. Curly hair\n<iris v2>: 1 picture."
 
