@@ -153,6 +153,26 @@ def find(roots):
     return found
 
 
+def names(refmods):
+    """One line per RefMod for a person or a prompt writer: "<zara>: 2 pictures. The note saved with it"."""
+    return "\n".join(f"<{m.name}>: {len(m.images)} picture{'s' if len(m.images) != 1 else ''}."
+                     + (f" {' '.join(m.description.split())}" if m.description.strip() else "") for m, _ in refmods)
+
+
+def fill_names(prompt, refmods, first=1):
+    """Replace <name> with the RefMod's figures: "the woman from <zara>" -> "the woman from figure_1 and figure_2".
+    Returns the prompt and the names it does not mention."""
+    missing = []
+    for mod, _ in refmods:
+        figures = [f"figure_{first + i}" for i in range(len(mod.images))]
+        first += len(figures)
+        text = " and ".join(filter(None, [", ".join(figures[:-1]), figures[-1]]))
+        prompt, hits = re.subn(rf"<\s*{re.escape(mod.name)}\s*>", text, prompt, flags=re.IGNORECASE)
+        if not hits:
+            missing.append(mod.name)
+    return prompt, missing
+
+
 def labels(refmods, first=1):
     """"zara = figure_1, figure_2" per RefMod. `first` is the number of its first picture."""
     lines = []

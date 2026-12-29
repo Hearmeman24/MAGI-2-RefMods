@@ -17,7 +17,7 @@ RefMods add reference tokens, so a step takes longer than in a clip without refe
 | Load MAGI-2 RefMod Folder | Loads every picture of a folder in `ComfyUI/input` |
 | Create MAGI-2 RefMod | Saves pictures of one character as a RefMod, full or compressed |
 | Load MAGI-2 RefMods | Loads up to 8 RefMods, each with a strength from 0 to 1 |
-| Apply MAGI-2 RefMods | Connects them to Text Encode and Sampler, and shows the names for your prompt, such as `zara = figure_1, figure_2` |
+| Apply MAGI-2 RefMods | Connects them to Text Encode and Sampler, and shows the names for your prompt, such as `zara = figure_1, figure_2`. In a connected prompt, `<zara>` becomes those figures |
 | Inspect MAGI-2 RefMod | Shows the saved pictures, tokens and settings |
 
 A RefMod is not a LoRA: nothing is trained. Lower strength blurs the reference, so the likeness fades. Compressed RefMods use fewer tokens, so clips render faster.
@@ -30,7 +30,12 @@ Install [Magi2-ComfyUI-HmAI](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI) 
 git clone https://github.com/Hearmeman24/MAGI-2-RefMods custom_nodes/MAGI-2-RefMods
 ```
 
-Restart ComfyUI and open the workflows in [`example_workflows`](example_workflows): **Create** first, then **Reference to video**.
+Restart ComfyUI and open the workflows in [`example_workflows`](example_workflows).
+
+| Workflow | Use it to |
+| --- | --- |
+| MAGI-2 RefMod - Create | Save a character. Start here |
+| MAGI-2 - RefMods - Custom Prompt | Make a clip with your saved characters. Write `the woman from <zara>` in the prompt, and her pictures are filled in |
 
 RefMods are saved in `models/magi2_refmods`. The files contain the pictures themselves, so share them with care.
 

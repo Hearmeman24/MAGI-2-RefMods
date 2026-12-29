@@ -76,7 +76,7 @@ def test_two_characters_after_plain_references(ours):
     bundle = refs.append_image_references(picture(64, 64))
     plain = (bundle, refs.ReferenceLatents(images=[torch.zeros(48, 1, 4, 4)], audio_normalized=False), "k")
     mods = create(ours, "zara", images=picture(300, 200), image_2=picture(300, 200, 1)) + create(ours, "iris", images=picture(300, 200, 2))
-    (out, latents, key), text = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModApply"]().apply(mods, 1.0, plain)["result"]
+    (out, latents, key), text, _ = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModApply"]().apply(mods, 1.0, plain)["result"]
     assert text == "zara = figure_2, figure_3\niris = figure_4"
     assert len(out) == len(latents.images) == 4 and key.startswith("k")
     assert torch.equal(latents.images[3], mods[1][0].latents[0])
@@ -124,3 +124,18 @@ def test_strength_matches_the_serverless_worker(ours):
     blur = torch.nn.functional.adaptive_avg_pool3d(z[None], (1, 5, 3))
     blur = torch.nn.functional.interpolate(blur, size=(1, 40, 30), mode="trilinear", align_corners=False)[0]
     assert torch.allclose(rf.weaken(z, 0.3), 0.3 * z + 0.7 * blur)
+
+
+def test_names_in_the_prompt_become_figures(ours):
+    import magi2_pack.backend.references as refs
+
+    plain = (refs.append_image_references(picture(64, 64)),
+             refs.ReferenceLatents(images=[torch.zeros(48, 1, 4, 4)], audio_normalized=False), "k")
+    mods = (create(ours, "zara", images=picture(64, 64), image_2=picture(64, 64, 1), description="Curly hair")
+            + create(ours, "iris v2", images=picture(64, 64, 2)) + create(ours, "a.b", images=picture(64, 64, 3)))
+    result = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModApply"]().apply(
+        mods, 1.0, plain, "In figure_1, the woman from <Zara> meets <iris v2>. <zara> smiles.")["result"]
+    assert result[2] == "In figure_1, the woman from figure_2 and figure_3 meets figure_4. figure_2 and figure_3 smiles."
+    assert result[1].endswith("Not named in the prompt: a_b")
+    _, names = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModLoad"]().load(refmod_1="people/zara", refmod_2="people/iris v2")
+    assert names == "<zara>: 2 pictures. Curly hair\n<iris v2>: 1 picture."

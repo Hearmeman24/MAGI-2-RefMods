@@ -138,8 +138,8 @@ class HmAIMagi2RefModCreate:
 
 class HmAIMagi2RefModLoad:
     CATEGORY = CATEGORY
-    RETURN_TYPES = ("HMAI_MAGI2_REFMODS",)
-    RETURN_NAMES = ("refmods",)
+    RETURN_TYPES = ("HMAI_MAGI2_REFMODS", "STRING")
+    RETURN_NAMES = ("refmods", "names")
     FUNCTION = "load"
     DESCRIPTION = "Load up to 8 saved RefMods, each with its own strength. Press R to refresh the list."
 
@@ -166,15 +166,16 @@ class HmAIMagi2RefModLoad:
             if name not in files:
                 raise FileNotFoundError(f"RefMod {name!r} was not found in models/magi2_refmods.")
             out.append((rf.load(files[name]), min(1.0, strength)))
-        return (out,)
+        return out, rf.names(out)
 
 
 class HmAIMagi2RefModApply:
     CATEGORY = CATEGORY
-    RETURN_TYPES = ("HMAI_MAGI2_REFS", "STRING")
-    RETURN_NAMES = ("references", "labels")
+    RETURN_TYPES = ("HMAI_MAGI2_REFS", "STRING", "STRING")
+    RETURN_NAMES = ("references", "labels", "prompt")
     FUNCTION = "apply"
-    DESCRIPTION = "Connect references to both Text Encode and Sampler. labels shows each character's names for the prompt."
+    DESCRIPTION = ("Connect references to both Text Encode and Sampler. labels shows each character's names for the prompt. "
+                   "In a connected prompt, <zara> becomes that character's figures.")
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -182,14 +183,19 @@ class HmAIMagi2RefModApply:
             "refmods": ("HMAI_MAGI2_REFMODS",),
             "strength": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01,
                          "tooltip": "Multiplied with each character's own strength."}),
-        }, "optional": {"references": ("HMAI_MAGI2_REFS", {"tooltip": "Plain references. They are numbered first."})}}
+        }, "optional": {"references": ("HMAI_MAGI2_REFS", {"tooltip": "Plain references. They are numbered first."}),
+            "prompt": ("STRING", {"forceInput": True, "tooltip": "Write <zara> for the saved character zara. "
+                       "Connect the prompt output to Text Encode."})}}
 
-    def apply(self, refmods, strength=1.0, references=None):
+    def apply(self, refmods, strength=1.0, references=None, prompt=""):
         refs = _pack("backend.references")
         bundle, latents, key = references or (refs.ReferenceBundle(), refs.ReferenceLatents(audio_normalized=False), "")
         if strength > 0:
             groups, images = list(bundle.groups), list(latents.images)
             text = rf.labels(refmods, len(images) + 1)
+            prompt, missing = rf.fill_names(prompt, refmods, len(images) + 1)
+            if missing and prompt:
+                text += "\nNot named in the prompt: " + ", ".join(missing)
             for mod, own in refmods:
                 groups += [refs.ReferenceGroup(kind="image", image=a) for a in mod.images]
                 images += [rf.weaken(z, own * strength) for z in mod.latents]
@@ -201,7 +207,7 @@ class HmAIMagi2RefModApply:
             refs.validate_reference_latents(latents)
         else:
             text = "strength 0: no RefMods used"
-        return {"ui": {"text": [text]}, "result": ((bundle, latents, key) if bundle else None, text)}
+        return {"ui": {"text": [text]}, "result": ((bundle, latents, key) if bundle else None, text, prompt)}
 
 
 class HmAIMagi2RefModInspect:

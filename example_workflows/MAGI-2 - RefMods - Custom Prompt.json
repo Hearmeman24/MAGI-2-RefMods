@@ -1,0 +1,1065 @@
+{
+ "id": "2dda337b-ff3d-56e9-8a7b-1cf9043291f2",
+ "revision": 0,
+ "last_node_id": 17,
+ "last_link_id": 21,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "HmAIMagi2Loader",
+   "pos": [
+    20,
+    90
+   ],
+   "size": [
+    400,
+    170
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "HMAI_MAGI2_MODEL",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HmAIMagi2Loader"
+   },
+   "widgets_values": [
+    "MAGI-2-INT4-ConvRot",
+    true,
+    -1,
+    -1,
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -400
+   ],
+   "size": [
+    440,
+    340
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## MAGI-2 RefMods\n\n1. Save a character once with the workflow **MAGI-2 RefMod - Create**, then press R here.\n2. Pick up to 8 in **Your Saved Characters**. Strength 1 is the full likeness. Lower values loosen it.\n3. Pick the resolution, aspect ratio and duration.\n4. Type the finished prompt in **Your Prompt Here**. Write each character's name in angle brackets, such as *the woman from <zara>*. The name is changed to that character's pictures for you.\n5. Press Run.\n"
+   ],
+   "title": "Note: How To Use",
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 3,
+   "type": "PrimitiveFloat",
+   "pos": [
+    505,
+    90
+   ],
+   "size": [
+    280,
+    70
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveFloat"
+   },
+   "widgets_values": [
+    5
+   ],
+   "title": "Float (duration)",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 4,
+   "type": "CustomCombo",
+   "pos": [
+    505,
+    210
+   ],
+   "size": [
+    280,
+    180
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "INDEX",
+     "type": "INT",
+     "links": [
+      1,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CustomCombo"
+   },
+   "widgets_values": [
+    "480p",
+    0,
+    "480p",
+    "512p",
+    "720p",
+    ""
+   ],
+   "title": "Resolution",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 5,
+   "type": "CustomCombo",
+   "pos": [
+    505,
+    430
+   ],
+   "size": [
+    280,
+    250
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "INDEX",
+     "type": "INT",
+     "links": [
+      2,
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CustomCombo"
+   },
+   "widgets_values": [
+    "16:9",
+    0,
+    "16:9",
+    "9:16",
+    "1:1",
+    "4:3",
+    "3:4",
+    "21:9",
+    ""
+   ],
+   "title": "Aspect Ratio",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 6,
+   "type": "ComfyMathExpression",
+   "pos": [
+    505,
+    745
+   ],
+   "size": [
+    280,
+    128
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "INT",
+     "link": 1,
+     "label": "a",
+     "shape": 7
+    },
+    {
+     "name": "values.b",
+     "type": "INT",
+     "link": 2,
+     "label": "b",
+     "shape": 7
+    },
+    {
+     "name": "values.c",
+     "type": "INT",
+     "link": null,
+     "label": "c",
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "(848 if a==0 else 896 if a==1 else 1280) if b==0 else (480 if a==0 else 512 if a==1 else 720) if b==1 else (640 if a==0 else 720 if a==1 else 960) if b==2 else (736 if a==0 else 832 if a==1 else 1120) if b==3 else (560 if a==0 else 624 if a==1 else 832) if b==4 else (976 if a==0 else 1120 if a==1 else 1472)"
+   ],
+   "title": "Width"
+  },
+  {
+   "id": 7,
+   "type": "ComfyMathExpression",
+   "pos": [
+    645,
+    745
+   ],
+   "size": [
+    280,
+    128
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "INT",
+     "link": 3,
+     "label": "a",
+     "shape": 7
+    },
+    {
+     "name": "values.b",
+     "type": "INT",
+     "link": 4,
+     "label": "b",
+     "shape": 7
+    },
+    {
+     "name": "values.c",
+     "type": "INT",
+     "link": null,
+     "label": "c",
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "(480 if a==0 else 512 if a==1 else 720) if b==0 else (848 if a==0 else 896 if a==1 else 1280) if b==1 else (640 if a==0 else 720 if a==1 else 960) if b==2 else (560 if a==0 else 624 if a==1 else 832) if b==3 else (736 if a==0 else 832 if a==1 else 1120) if b==4 else (416 if a==0 else 480 if a==1 else 640)"
+   ],
+   "title": "Height"
+  },
+  {
+   "id": 8,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1290,
+    90
+   ],
+   "size": [
+    400,
+    480
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "The woman from <person_v1> sits at a small wooden cafe table by a window. She reaches her right hand forward, curls her fingers around a white ceramic cup, lifts it to her lips and takes a sip. She lowers the cup, looks into the lens and settles into a warm smile. Static medium shot at eye level, her hands and the tabletop in frame. Soft morning light from the window on the left. Quiet cafe chatter, the light tap of the cup on its saucer. No music."
+   ],
+   "title": "Your Prompt Here",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 9,
+   "type": "HmAIMagi2TextEncode",
+   "pos": [
+    1290,
+    620
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "references",
+     "type": "HMAI_MAGI2_REFS",
+     "link": 18
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 20,
+     "widget": {
+      "name": "prompt"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "HMAI_MAGI2_TEXT",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HmAIMagi2TextEncode"
+   },
+   "widgets_values": [
+    "auto",
+    ""
+   ]
+  },
+  {
+   "id": 10,
+   "type": "HmAIMagi2Sampler",
+   "pos": [
+    1770,
+    90
+   ],
+   "size": [
+    360,
+    320
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "HMAI_MAGI2_MODEL",
+     "link": 6
+    },
+    {
+     "name": "text",
+     "type": "HMAI_MAGI2_TEXT",
+     "link": 7
+    },
+    {
+     "name": "first_frame",
+     "type": "HMAI_MAGI2_FRAME",
+     "link": null
+    },
+    {
+     "name": "references",
+     "type": "HMAI_MAGI2_REFS",
+     "link": 19
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 8,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 9,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": 10,
+     "widget": {
+      "name": "seconds"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "samples",
+     "type": "HMAI_MAGI2_SAMPLES",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HmAIMagi2Sampler"
+   },
+   "widgets_values": [
+    848,
+    480,
+    5.0,
+    12.5,
+    16,
+    16431,
+    "randomize"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "HmAIMagi2Decode",
+   "pos": [
+    2210,
+    90
+   ],
+   "size": [
+    310,
+    170
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "HMAI_MAGI2_SAMPLES",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HmAIMagi2Decode"
+   },
+   "widgets_values": [
+    "turbo_vae",
+    "ear_vae.pyt",
+    0
+   ]
+  },
+  {
+   "id": 12,
+   "type": "CreateVideo",
+   "pos": [
+    2490,
+    90
+   ],
+   "size": [
+    280,
+    216
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 13
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": 14,
+     "widget": {
+      "name": "fps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    12.5,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "SaveVideo",
+   "pos": [
+    2210,
+    150
+   ],
+   "size": [
+    720,
+    690
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 15
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/HmAI-MAGI2-RefMods",
+    "mp4",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 14,
+   "type": "HmAIMagi2RefModLoad",
+   "pos": [
+    875,
+    90
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "refmods",
+     "type": "HMAI_MAGI2_REFMODS",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "refmods",
+     "type": "HMAI_MAGI2_REFMODS",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "names",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HmAIMagi2RefModLoad"
+   },
+   "widgets_values": [
+    "(none)",
+    1.0,
+    "(none)",
+    1.0,
+    "(none)",
+    1.0,
+    "(none)",
+    1.0,
+    "(none)",
+    1.0,
+    "(none)",
+    1.0,
+    "(none)",
+    1.0,
+    "(none)",
+    1.0
+   ],
+   "color": "#232",
+   "bgcolor": "#353",
+   "title": "Your Saved Characters"
+  },
+  {
+   "id": 15,
+   "type": "HmAIMagi2RefModApply",
+   "pos": [
+    875,
+    620
+   ],
+   "size": [
+    340,
+    170
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "refmods",
+     "type": "HMAI_MAGI2_REFMODS",
+     "link": 16
+    },
+    {
+     "name": "references",
+     "type": "HMAI_MAGI2_REFS",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 17,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "references",
+     "type": "HMAI_MAGI2_REFS",
+     "links": [
+      18,
+      19
+     ]
+    },
+    {
+     "name": "labels",
+     "type": "STRING",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HmAIMagi2RefModApply"
+   },
+   "widgets_values": [
+    1.0
+   ]
+  },
+  {
+   "id": 16,
+   "type": "PreviewAny",
+   "pos": [
+    1290,
+    770
+   ],
+   "size": [
+    400,
+    122
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "Who Is Which Figure"
+  },
+  {
+   "id": 17,
+   "type": "MarkdownNote",
+   "pos": [
+    480,
+    -400
+   ],
+   "size": [
+    470,
+    340
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## Credits\n\nRefMods were created by **Luisa (luisacaotica)** for MiniMax H3:\nhttps://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod\n\nThese are separate nodes for MAGI-2: https://github.com/Hearmeman24/MAGI-2-RefMods\n\nThey run on the fast MAGI-2 nodes: https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI\n\nMAGI-2 is for non-commercial use only.\n"
+   ],
+   "color": "#222",
+   "bgcolor": "#000",
+   "title": "Note: Credits"
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   1,
+   6,
+   0,
+   "INT"
+  ],
+  [
+   2,
+   5,
+   1,
+   6,
+   1,
+   "INT"
+  ],
+  [
+   3,
+   4,
+   1,
+   7,
+   0,
+   "INT"
+  ],
+  [
+   4,
+   5,
+   1,
+   7,
+   1,
+   "INT"
+  ],
+  [
+   6,
+   1,
+   0,
+   10,
+   0,
+   "HMAI_MAGI2_MODEL"
+  ],
+  [
+   7,
+   9,
+   0,
+   10,
+   1,
+   "HMAI_MAGI2_TEXT"
+  ],
+  [
+   8,
+   6,
+   1,
+   10,
+   4,
+   "INT"
+  ],
+  [
+   9,
+   7,
+   1,
+   10,
+   5,
+   "INT"
+  ],
+  [
+   10,
+   3,
+   0,
+   10,
+   6,
+   "FLOAT"
+  ],
+  [
+   11,
+   10,
+   0,
+   11,
+   0,
+   "HMAI_MAGI2_SAMPLES"
+  ],
+  [
+   12,
+   11,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   11,
+   1,
+   12,
+   1,
+   "AUDIO"
+  ],
+  [
+   14,
+   11,
+   2,
+   12,
+   2,
+   "FLOAT"
+  ],
+  [
+   15,
+   12,
+   0,
+   13,
+   0,
+   "VIDEO"
+  ],
+  [
+   16,
+   14,
+   0,
+   15,
+   0,
+   "HMAI_MAGI2_REFMODS"
+  ],
+  [
+   17,
+   8,
+   0,
+   15,
+   2,
+   "STRING"
+  ],
+  [
+   18,
+   15,
+   0,
+   9,
+   0,
+   "HMAI_MAGI2_REFS"
+  ],
+  [
+   19,
+   15,
+   0,
+   10,
+   3,
+   "HMAI_MAGI2_REFS"
+  ],
+  [
+   20,
+   15,
+   2,
+   9,
+   1,
+   "STRING"
+  ],
+  [
+   21,
+   15,
+   1,
+   16,
+   0,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Models",
+   "bounding": [
+    0,
+    0,
+    440,
+    910
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Settings",
+   "bounding": [
+    480,
+    0,
+    330,
+    910
+   ],
+   "color": "#b58b2a",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Prompt",
+   "bounding": [
+    1270,
+    0,
+    440,
+    910
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "Sampling",
+   "bounding": [
+    1750,
+    0,
+    400,
+    910
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "Decoding and create video",
+   "bounding": [
+    2190,
+    0,
+    760,
+    910
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "RefMods",
+   "bounding": [
+    850,
+    0,
+    390,
+    910
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.45,
+   "offset": [
+    80,
+    560
+   ]
+  }
+ },
+ "version": 0.4
+}
