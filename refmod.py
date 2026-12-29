@@ -173,6 +173,11 @@ def fill_names(prompt, refmods, first=1):
     return prompt, missing
 
 
+def unknown_names(prompt):
+    """Names in angle brackets that are still in the prompt after fill_names, such as <person_v1>."""
+    return [m.group(0) for m in re.finditer(r"<[^<>\n]{1,64}>", prompt or "")]
+
+
 def labels(refmods, first=1):
     """"zara = figure_1, figure_2" per RefMod. `first` is the number of its first picture."""
     lines = []

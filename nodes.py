@@ -194,6 +194,10 @@ class HmAIMagi2RefModApply:
             groups, images = list(bundle.groups), list(latents.images)
             text = rf.labels(refmods, len(images) + 1)
             prompt, missing = rf.fill_names(prompt, refmods, len(images) + 1)
+            unknown = rf.unknown_names(prompt)
+            if unknown:
+                raise ValueError(f"The prompt names {', '.join(unknown)}, but no loaded RefMod has that name. "
+                                 f"Loaded: {', '.join('<' + m.name + '>' for m, _ in refmods)}.")
             if missing and prompt:
                 text += "\nNot named in the prompt: " + ", ".join(missing)
             for mod, own in refmods:

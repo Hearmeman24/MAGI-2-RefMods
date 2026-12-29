@@ -59,7 +59,7 @@
     "Node name for S&R": "MarkdownNote"
    },
    "widgets_values": [
-    "## MAGI-2 RefMods\n\n1. Save a character once with the workflow **MAGI-2 RefMod - Create**, then press R here.\n2. Pick up to 8 in **Your Saved Characters**. Strength 1 is the full likeness. Lower values loosen it.\n3. Pick the resolution, aspect ratio and duration.\n4. Type the finished prompt in **Your Prompt Here**. Write each character's name in angle brackets, such as *the woman from <zara>*. The name is changed to that character's pictures for you.\n5. Press Run.\n"
+    "## MAGI-2 RefMods\n\n1. Save a character once with the workflow **MAGI-2 RefMod - Create**, then press R here.\n2. Pick up to 8 in **Your Saved Characters**. Strength 1 is the full likeness. Lower values loosen it.\n3. Pick the resolution, aspect ratio and duration.\n4. Type the finished prompt in **Your Prompt Here**. Write each character's name in angle brackets, such as *the woman from <zara>*, and change *zara* to your character's name. The name is changed to that character's pictures for you.\n5. Press Run.\n"
    ],
    "title": "Note: How To Use",
    "color": "#222",
@@ -352,7 +352,7 @@
     "Node name for S&R": "PrimitiveStringMultiline"
    },
    "widgets_values": [
-    "The woman from <person_v1> sits at a small wooden cafe table by a window. She reaches her right hand forward, curls her fingers around a white ceramic cup, lifts it to her lips and takes a sip. She lowers the cup, looks into the lens and settles into a warm smile. Static medium shot at eye level, her hands and the tabletop in frame. Soft morning light from the window on the left. Quiet cafe chatter, the light tap of the cup on its saucer. No music."
+    "The woman from <zara> sits at a small wooden cafe table by a window. She reaches her right hand forward, curls her fingers around a white ceramic cup, lifts it to her lips and takes a sip. She lowers the cup, looks into the lens and settles into a warm smile. Static medium shot at eye level, her hands and the tabletop in frame. Soft morning light from the window on the left. Quiet cafe chatter, the light tap of the cup on its saucer. No music."
    ],
    "title": "Your Prompt Here",
    "color": "#232",

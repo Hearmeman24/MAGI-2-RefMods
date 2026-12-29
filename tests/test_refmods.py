@@ -139,3 +139,9 @@ def test_names_in_the_prompt_become_figures(ours):
     assert result[1].endswith("Not named in the prompt: a_b")
     _, names = ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModLoad"]().load(refmod_1="people/zara", refmod_2="people/iris v2")
     assert names == "<zara>: 2 pictures. Curly hair\n<iris v2>: 1 picture."
+
+
+def test_unknown_name_stops_before_rendering(ours):
+    mods = create(ours, "lana", images=picture(64, 64))
+    with pytest.raises(ValueError, match="<person_v1>.*Loaded: <lana>"):
+        ours.NODE_CLASS_MAPPINGS["HmAIMagi2RefModApply"]().apply(mods, 1.0, None, "The woman from <person_v1> waves.")
