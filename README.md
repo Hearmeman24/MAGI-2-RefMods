@@ -4,6 +4,12 @@
 
 **RefMods were created by [Luisa (luisacaotica)](https://github.com/Luisacaotica)** in [ComfyUI-MiniMaxH3Mod](https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod) for MiniMax H3. This is a separate set of nodes for MAGI-2, with new code that follows her design.
 
+## Runs on the fast MAGI-2 nodes
+
+These nodes plug into **[Magi2-ComfyUI-HmAI](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI)**, our optimized MAGI-2 nodes for one GPU: INT4 weights, custom Triton kernels and a loader that streams the experts from RAM. They run MAGI-2 1.8 to 2.3 times as fast as the best other code we found (December 2026). On an RTX PRO 6000, a step at 848 x 480 and 12.5 fps takes 6.0 s instead of 13.7 s. Other cards and sizes are in [its README](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI#speed).
+
+RefMods add reference tokens, so a step takes longer than in a clip without references.
+
 ## Nodes
 
 | Node | What it does |
