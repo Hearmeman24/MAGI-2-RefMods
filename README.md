@@ -1,8 +1,19 @@
 # MAGI-2 RefMods for ComfyUI
 
-**Alpha.** Save a character once, then use it in any [MAGI-2](https://huggingface.co/sand-ai/MAGI-2) clip, with its own strength.
+> **Very experimental.** Expect bugs and changes that break saved files or workflows.
+
+Save a character once, then use it in any [MAGI-2](https://huggingface.co/sand-ai/MAGI-2) clip, with its own strength.
 
 **RefMods were created by [Luisa (luisacaotica)](https://github.com/Luisacaotica)** in [ComfyUI-MiniMaxH3Mod](https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod) for MiniMax H3. This is a separate set of nodes for MAGI-2, with new code that follows her design.
+
+## Why RefMods
+
+Without RefMods, you attach the same reference pictures to every workflow and every clip, and MAGI-2 encodes them again each time. A RefMod stores a character's pictures once, already encoded, in one file. After that you only pick the character by name:
+
+- **No reattaching:** choose `zara` from a list instead of loading her pictures again.
+- **The same character every time:** each clip gets exactly the same pictures and settings.
+- **Several characters in one clip:** load up to 8 and write `<zara>` and `<iris>` in the prompt.
+- **Easy to keep and share:** one file per character, in `models/magi2_refmods`.
 
 ## Runs on the fast MAGI-2 nodes
 
